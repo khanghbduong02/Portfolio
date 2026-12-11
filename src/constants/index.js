@@ -112,10 +112,12 @@ const experiences = [
     website_url: "https://pho316.com",
     points: [
       "Architected and deployed a responsive, mobile-first React website, establishing the restaurant's digital presence.",
+      "Launched online ordering on the website, connected to Square POS so orders reach the kitchen and payments stay in sync.",
+      "Prepared DoorDash and Uber Eats delivery partnerships, letting customers order for pickup, dine-in, or delivery.",
       "Implemented Google Analytics 4 with react-ga4 to monitor acquisition sources and real-time traffic.",
       "Configured GitHub-to-Cloudflare Pages CI/CD for automated builds and zero-downtime content deployments.",
       "Improved page performance by compressing food media, adopting modern image formats, and reducing bundle size to achieve sub-second load times.",
-      "Instrumented outbound delivery and directions links to measure high-value conversion paths.",
+      "Instrumented outbound ordering, delivery, and directions links to measure high-value conversion paths.",
     ],
   },
   {
