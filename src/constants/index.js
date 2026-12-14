@@ -29,6 +29,7 @@ import {
   godot,
   // Projects
   ezresume,
+  gemma4,
   banking,
   elsewhere,
   segmentation,
@@ -111,13 +112,13 @@ const experiences = [
     date: "Feb 2026 - Present",
     website_url: "https://pho316.com",
     points: [
-      "Architected and deployed a responsive, mobile-first React website, establishing the restaurant's digital presence.",
-      "Launched online ordering on the website, connected to Square POS so orders reach the kitchen and payments stay in sync.",
-      "Prepared DoorDash and Uber Eats delivery partnerships, letting customers order for pickup, dine-in, or delivery.",
-      "Implemented Google Analytics 4 with react-ga4 to monitor acquisition sources and real-time traffic.",
-      "Configured GitHub-to-Cloudflare Pages CI/CD for automated builds and zero-downtime content deployments.",
-      "Improved page performance by compressing food media, adopting modern image formats, and reducing bundle size to achieve sub-second load times.",
-      "Instrumented outbound ordering, delivery, and directions links to measure high-value conversion paths.",
+      "Architected and deployed a fully responsive, mobile-optimized static web application (at pho316.com) using React to establish the restaurant's digital presence.",
+      "Launched direct online ordering on the website, connected to Square POS so orders and payments reach the kitchen in one flow.",
+      "Prepared DoorDash and Uber Eats delivery partnerships, so customers can order for pickup, dine-in, or delivery.",
+      "Integrated Google Analytics 4 (GA4) using react-ga4 to capture user acquisition sources and monitor live digital traffic metrics.",
+      "Configured automated CI/CD pipelines linking GitHub with Cloudflare Pages for automated builds and seamless, zero-downtime content updates.",
+      "Optimized web performance by compressing high-resolution food imagery, implementing modern formats, and minimizing code bundle sizes for sub-second load times.",
+      "Track customer conversion paths by measuring high-value outbound clicks to third-party delivery platforms and interactive navigation links.",
     ],
   },
   {
@@ -295,7 +296,24 @@ const technologyGroups = [
 
 const projects = [
   {
-    name: "Ô Ăn Quan RL",
+    name: "Gemma 4 Developer Agent",
+    description:
+    "Built a post-trained Gemma 4 31B agent for autonomous software engineering, covering repo navigation, bug fixing and patch generation in the Kaggle Gemma 4 Developer Agent Competition. Ran 20 scored submissions and compared LoRA adapters against prompt-only baselines: the adapters did not beat the base model, and the tool-call and token budget was the real lever (best public score 0.17). Wrote the SFT and GRPO training scripts, an offline evaluation helper, and submission packaging that enforces the competition's structure and size rules.",
+    tags: [
+      { name: "python", color: "blue-text-gradient" },
+      { name: "gemma", color: "green-text-gradient" },
+      { name: "fine-tuning", color: "pink-text-gradient" },
+      { name: "lora", color: "blue-text-gradient" },
+      { name: "grpo", color: "bg-gradient-to-r from-yellow-400 to-yellow-500 inline-block text-transparent bg-clip-text" },
+      { name: "kaggle", color: "green-text-gradient" },
+    ],
+    image: gemma4,
+    coverLabel: "Gemma 4 Dev Agent",
+    source_code_link: "https://github.com/khanghbduong02/gemma4-devagent-competition",
+    web_url: "",
+  },
+  {
+    name: "Ô Ăn Quan RL Agent — Vietnamese Mancala",
     description:
     "Built an AlphaZero-style reinforcement-learning agent for Ô ăn quan, the Vietnamese mancala game. The project pairs an immutable rules engine with a 29-feature action-aware encoding, a hand-written NumPy policy/value network, PUCT search and a multiprocess self-play loop. A supervised warm start from a greedy teacher plus a terminal-value fix lifted the agent to 0.978, 0.891 and 0.884 against greedy, alpha-beta 4 and MCTS 100 at 400 simulations.",
     tags: [
@@ -307,7 +325,7 @@ const projects = [
       { name: "self-play", color: "green-text-gradient" },
     ],
     image: oAnQuan,
-    coverLabel: "Ô Ăn Quan RL",
+    coverLabel: "Ô Ăn Quan RL Agent",
     source_code_link: "https://github.com/khanghbduong02/O-An-Quan-RL",
     web_url: "",
   },

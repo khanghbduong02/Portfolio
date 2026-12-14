@@ -42,6 +42,7 @@ import faceDetection from "./project/face-detection.webp";
 import fileToAscii from "./project/file-to-ascii.gif";
 import flappyBird from "./project/flappy-bird.gif";
 import frs from "./project/frs.webp";
+import gemma4 from "./project/gemma4-devagent.gif";
 import guardianTrail from "./project/guardian-trail.gif";
 import handwrittenDigit from "./project/handwritten-digit.gif";
 import snakeGame from "./project/snake.gif";
@@ -94,6 +95,7 @@ export {
   fileToAscii,
   flappyBird,
   frs,
+  gemma4,
   guardianTrail,
   handwrittenDigit,
   infiniteMinesweeper,
