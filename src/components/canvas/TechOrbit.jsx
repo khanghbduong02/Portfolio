@@ -214,7 +214,7 @@ const OrbitNode = ({ skill, trajectory, isActive, isPaused, onActivate, onDeacti
         <spriteMaterial
           map={getSoftGlowTexture()}
           transparent
-          opacity={isActive ? 0.55 : 0.34}
+          opacity={isActive ? 0.28 : 0.14}
           depthWrite={false}
         />
       </sprite>
@@ -227,7 +227,9 @@ const OrbitNode = ({ skill, trajectory, isActive, isPaused, onActivate, onDeacti
           roughness={0.7}
           metalness={0.05}
           emissive='#9aa6a0'
-          emissiveIntensity={0.35}
+          emissiveIntensity={0.3}
+          transparent
+          opacity={isActive ? 0.55 : 0.38}
         />
       </mesh>
 
@@ -237,7 +239,7 @@ const OrbitNode = ({ skill, trajectory, isActive, isPaused, onActivate, onDeacti
         <meshBasicMaterial
           color={isActive ? '#ffdc7f' : '#f2f7f4'}
           transparent
-          opacity={isActive ? 0.45 : 0.22}
+          opacity={isActive ? 0.26 : 0.11}
           side={THREE.BackSide}
           depthWrite={false}
         />
