@@ -1,16 +1,22 @@
+import { useState } from 'react'
 import PropTypes from 'prop-types'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 
 import { motion as motionTokens, styles } from '../styles'
 import { github, globe } from '../assets'
 import { SectionWrapper } from '../hoc'
-import { projects } from '../constants'
-import { fadeIn, staggerContainer, textVariant } from '../utils/motion'
+import { projectCategories, projects } from '../constants'
+import { fadeIn, textVariant } from '../utils/motion'
 
 const ProjectCard = ({ name, description, tags, image, coverLabel, source_code_link, web_url }) => {
   return (
     <motion.div
-      variants={fadeIn('up', 0, 0.75)}
+      layout
+      variants={fadeIn('up', 0, motionTokens.duration.enter)}
+      initial='hidden'
+      whileInView='show'
+      exit={{ opacity: 0, y: 40, transition: { duration: motionTokens.duration.fast } }}
+      viewport={{ once: true, amount: 0.15 }}
       className='flex w-full sm:w-[360px]'
     >
       <article className='interactive-card flex w-full flex-col p-stack-md'>
@@ -98,6 +104,16 @@ ProjectCard.propTypes = {
 }
 
 const ProjectComponent = () => {
+  const [activeCategory, setActiveCategory] = useState(null)
+
+  const visibleProjects = activeCategory
+    ? projects.filter((project) => project.categories.includes(activeCategory))
+    : projects
+  const activeCategoryLabel = projectCategories.find((category) => category.id === activeCategory)?.label
+  const toggleCategory = (categoryId) => {
+    setActiveCategory((current) => (current === categoryId ? null : categoryId))
+  }
+
   return (
     <>
       <motion.div variants={textVariant()}>
@@ -115,12 +131,45 @@ const ProjectComponent = () => {
       </div>
 
       <motion.div
-        variants={staggerContainer(motionTokens.stagger)}
+        variants={fadeIn("", 0.15, 0.75)}
+        className='mt-stack-lg flex flex-wrap items-center justify-center gap-stack-sm'
+        role='group'
+        aria-label='Filter projects by category'
+      >
+        {projectCategories.map((category) => {
+          const isActive = activeCategory === category.id
+          const count = projects.filter((project) => project.categories.includes(category.id)).length
+
+          return (
+            <button
+              key={category.id}
+              type='button'
+              className={`filter-chip ${isActive ? 'is-active' : ''}`}
+              aria-pressed={isActive}
+              onClick={() => toggleCategory(category.id)}
+            >
+              {category.label}
+              <span className='filter-chip__count'>{count}</span>
+            </button>
+          )
+        })}
+      </motion.div>
+
+      <p className='sr-only' role='status' aria-live='polite'>
+        {activeCategoryLabel
+          ? `Showing ${visibleProjects.length} projects in ${activeCategoryLabel}. Click the label again to see all projects.`
+          : `Showing all ${projects.length} projects.`}
+      </p>
+
+      <motion.div
+        layout
         className='mt-stack-2xl mx-auto flex flex-wrap items-stretch justify-center gap-stack-lg'
       >
-        {projects.map((project, index) => (
-          <ProjectCard key={`project-${index}`} {...project} />
-        ))}
+        <AnimatePresence>
+          {visibleProjects.map((project) => (
+            <ProjectCard key={project.name} {...project} />
+          ))}
+        </AnimatePresence>
       </motion.div>
     </>
   )

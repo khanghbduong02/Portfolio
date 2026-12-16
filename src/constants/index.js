@@ -50,6 +50,33 @@ import {
   philipq,
 } from "../assets";
 
+// Resumes are picked up automatically from this folder.
+// Drop a new PDF there to list it in the resume pop-up.
+const resumeModules = import.meta.glob('../assets/resumes/*.pdf', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+const formatResumeTitle = (path) => {
+  const fileName = path.split('/').pop().replace(/\.pdf$/i, '');
+  const title = fileName
+    .replace(/^Khang[_\s-]+Duong[_\s-]+/i, '')
+    .replace(/[_\s-]+resume$/i, '')
+    .replace(/[_-]+/g, ' ')
+    .trim();
+
+  return title || fileName.replace(/[_-]+/g, ' ');
+};
+
+const resumes = Object.entries(resumeModules)
+  .map(([path, url]) => ({
+    title: formatResumeTitle(path),
+    fileName: path.split('/').pop(),
+    url,
+  }))
+  .sort((a, b) => a.title.localeCompare(b.title));
+
 export const navLinks = [
   {
     id: "about",
@@ -294,9 +321,20 @@ const technologyGroups = [
   },
 ];
 
+const projectCategories = [
+  { id: "reinforcement-learning", label: "Reinforcement Learning" },
+  { id: "machine-learning", label: "Machine Learning" },
+  { id: "data-science", label: "Data Science" },
+  { id: "computer-vision", label: "Computer Vision" },
+  { id: "full-stack", label: "Full-Stack" },
+  { id: "game-dev", label: "Game Dev" },
+  { id: "tools", label: "Tools" },
+];
+
 const projects = [
   {
     name: "Gemma 4 Developer Agent",
+    categories: ["machine-learning", "reinforcement-learning"],
     description:
     "Built a post-trained Gemma 4 31B agent for autonomous software engineering, covering repo navigation, bug fixing and patch generation in the Kaggle Gemma 4 Developer Agent Competition. Ran 20 scored submissions and compared LoRA adapters against prompt-only baselines: the adapters did not beat the base model, and the tool-call and token budget was the real lever (best public score 0.17). Wrote the SFT and GRPO training scripts, an offline evaluation helper, and submission packaging that enforces the competition's structure and size rules.",
     tags: [
@@ -314,6 +352,7 @@ const projects = [
   },
   {
     name: "Ô Ăn Quan RL Agent — Vietnamese Mancala",
+    categories: ["machine-learning", "reinforcement-learning"],
     description:
     "Built an AlphaZero-style reinforcement-learning agent for Ô ăn quan, the Vietnamese mancala game. The project pairs an immutable rules engine with a 29-feature action-aware encoding, a hand-written NumPy policy/value network, PUCT search and a multiprocess self-play loop. A supervised warm start from a greedy teacher plus a terminal-value fix lifted the agent to 0.978, 0.891 and 0.884 against greedy, alpha-beta 4 and MCTS 100 at 400 simulations.",
     tags: [
@@ -331,6 +370,7 @@ const projects = [
   },
   {
     name: "Infinite Minesweeper RL Agent",
+    categories: ["machine-learning", "reinforcement-learning"],
     description:
     "Built an unbounded Minesweeper environment with deterministic chunked boards, an 11-channel local observation window and action masking. Trained a NumPy CNN Double-DQN with reveal and flag actions, then paired it with a memoized constraint solver that flags certain mines and restricts the policy to the lowest-risk moves. Across 500 matched boards the hybrid averaged 1,454 revealed cells and beat the rule-based and CSP baselines, while the standalone policies did not.",
     tags: [
@@ -348,6 +388,7 @@ const projects = [
   },
   {
     name: "Chocolate Vision — Chocolathon 2026",
+    categories: ["computer-vision", "full-stack"],
     description:
     "Won 4th place on September 19, 2026. Integrated YOLOv8 image recognition and AssemblyAI live speech transcription into a cashier workflow for verifying chocolate-box orders. Built a React and Flask review flow that compares spoken and detected flavors, flags quantity mismatches, and lets cashiers correct orders before saving. Implemented order APIs and auditable records with transcripts, camera predictions, packing time, and original and annotated photos.",
     tags: [
@@ -365,6 +406,7 @@ const projects = [
   },
   {
     name: "Real-Time Failure Detection for 3D Printers",
+    categories: ["computer-vision", "machine-learning"],
     description:
     "Trained a 24M-parameter PyTorch CNN with a ResNet-style architecture and squeeze-and-excitation attention to classify five 3D-print failure modes. Built a real-time computer-vision pipeline with OpenCV, ONNX, and asynchronous Python, including temporal smoothing, Telegram alerts, and printer API auto-pause controls. Curated 5,000+ images with leak-free session splits and trained with class-weighted loss and automatic mixed precision.",
     tags: [
@@ -380,6 +422,7 @@ const projects = [
   },
   {
     name: "EzResume",
+    categories: ["full-stack", "tools"],
     description:
     "A privacy-first AI job-application workspace that generates tailored LaTeX resumes and cover letters with Gemini. React front end, Flask API, Firebase auth and an owner-only Firestore profile, drag-to-reorder sections and parallel document generation. A multi-agent reviewer, relevance pruner and visual inspector revise each draft before an ATS pass checks the rendered PDF, while real contact details are substituted locally and never sent to the model.",
     tags: [
@@ -396,6 +439,7 @@ const projects = [
   },
   {
     name: "Divoom Times Gate — Theme Studio",
+    categories: ["full-stack", "tools"],
     description:
       "Built a Windows app and React editor for the Divoom Times Gate, a five-panel 128×128 LCD. The FastAPI agent renders every panel with Pillow and streams CPU, GPU and network metrics over the LAN, skipping unchanged frames, re-pushing after reboots, and running from the tray with autostart. Includes drag-and-drop metric layers, gauges and line graphs, animated GIF backgrounds, presets, phone access, and a single-file PyInstaller build.",
     tags: [
@@ -413,6 +457,7 @@ const projects = [
   },
   {
     name: "Guardian Trail",
+    categories: ["game-dev"],
     description:
     "A cross-platform cooperative game centered on continuous player communication and coordination, with keyboard and controller support for Windows, Linux, and macOS.",
     tags: [
@@ -427,6 +472,7 @@ const projects = [
   },
   {
     name: "Digital Banking & Channel Optimization",
+    categories: ["data-science"],
     description:
       "Analyzed large-scale banking data to identify digital friction points and customer behavior patterns. Linked login failures and timeouts to increased support costs, then proposed improvements to authentication, session management, and the digital experience.",
     tags: [
@@ -440,6 +486,7 @@ const projects = [
   },
   {
     name: "Elsewhere",
+    categories: ["game-dev"],
     description:
       "A Godot 2D platformer about a wandering traveler in a mythical forest. After a strange force scatters the masks and identities of the spirits they meet, the traveler sets out to recover them.",
     tags: [
@@ -462,6 +509,7 @@ const projects = [
   },
   {
     name: "Medical Image Segmentation: R2U-net & R2U-net++",
+    categories: ["data-science", "machine-learning", "computer-vision"],
     description:
       "An implementation of R2U-net++ for medical image segmentation that adds nested and dense skip connections to R2U-net. Evaluated across multiple datasets, R2U-net++ outperformed R2U-net and other models in accuracy and robustness, showing potential to improve medical image analysis.",
     tags: [
@@ -488,6 +536,7 @@ const projects = [
   },
   {
     name: "MadeYouMask!",
+    categories: ["game-dev"],
     description:
       "A playful Unity game where you work in the \"all natural\" face-mask department of a spa. Create custom masks for each customer's request, no matter how ridiculous, by mixing colors to please the customer, or not.",
     tags: [
@@ -510,6 +559,7 @@ const projects = [
   },
   {
     name: "Face Recognition Systems Web Interface",
+    categories: ["computer-vision", "full-stack"],
     description:
       "A full-stack web platform for user registration and check-in using real-time facial recognition. Built with Flask, React, and Tailwind CSS, it removes training images after processing to support more security-conscious handling of face data.",
     tags: [
@@ -524,6 +574,7 @@ const projects = [
   },
   {
     name: "Face Detection",
+    categories: ["computer-vision"],
     description:
       "A real-time computer-vision application that uses a pre-trained Haar Cascade and webcam input to detect faces from live video.",
     tags: [
@@ -538,6 +589,7 @@ const projects = [
   },
   {
     name: "Handwritten Digit Recognition",
+    categories: ["machine-learning"],
     description:
       "A digit-recognition tool built with Python, scikit-learn, and Theano that compares four neural-network architectures. Includes a drawable canvas for real-time testing and is structured for future adaptation.",
     tags: [
@@ -552,6 +604,7 @@ const projects = [
   },
   {
     name: "Basic Snake Game",
+    categories: ["game-dev"],
     description:
       "A classic Snake game built with JavaScript and HTML5 Canvas, featuring smooth controls, increasing speed, real-time scoring, and high-score tracking. It is hosted online for anyone to play.",
     tags: [
@@ -565,6 +618,7 @@ const projects = [
   },
   {
     name: "File Converter to ASCII Art",
+    categories: ["tools"],
     description:
       "A Python tool that converts images and videos into ASCII art while preserving color and audio. It auto-detects file types, converts video frames bidirectionally, and maps pixels to ASCII characters using OpenCV and PIL.",
     tags: [
@@ -579,6 +633,7 @@ const projects = [
   },
   {
     name: "Flappy Bird Game",
+    categories: ["game-dev"],
     description:
       "A Flappy Bird clone built with Pygame, featuring physics-based movement, randomized pipe generation, and high-score tracking. My first Python project, it taught me about game timing, object movement, and collision detection.",
     tags: [
@@ -603,4 +658,4 @@ const testimonials = [
   },
 ];
 
-export { services, technologies, technologyGroups, experiences, testimonials, projects };
+export { services, technologies, technologyGroups, experiences, testimonials, projects, projectCategories, resumes };
